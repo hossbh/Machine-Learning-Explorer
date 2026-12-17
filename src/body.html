@@ -1,0 +1,111 @@
+<body>
+<div class="page">
+
+  <header class="tb">
+    <div class="tb-name"><h1>Machine Learning Explorer</h1><p class="kicker">Gradient descent · regression · classification · trees &amp; ensembles · neural networks · clustering · embeddings · reinforcement learning · your own data</p></div>
+  </header>
+
+  <nav class="jump" aria-label="Sections">
+    <div class="jump-l">
+      <a href="#fig1">Picture</a><a href="#fig2">Your data</a><a href="#fig3">Algorithm</a><a href="#fig4">Family tree</a><a href="#fig5">History</a><a href="#fig6">Learn</a>
+    </div>
+    <div class="jump-r">
+      <div class="seg" id="themeSeg" aria-label="Theme"><button class="seg-b" data-v="auto">Auto</button><button class="seg-b" data-v="light">Light</button><button class="seg-b" data-v="dark">Dark</button></div>
+      <button class="btn" id="linkBtn" title="Copy a link that reopens this topic, its settings and your data">Copy link</button>
+      <button class="btn" id="pngBtn" title="Save the current picture as a PNG image">Save image</button>
+      <button class="btn primary" id="repBtn" title="History and applications of this method">History</button>
+    </div>
+  </nav>
+
+  <div class="wb">
+    <aside class="setup" id="setup" aria-label="Setup"></aside>
+
+    <main class="results">
+      <section class="plate" id="fig1">
+        <div class="plate-h"><span class="fig">Fig. 1</span><h2 id="f1title">The topic</h2></div>
+        <dl class="tb-grid ctl" aria-label="Setup">
+          <div class="tb-c c1"><dt>Case library</dt><dd class="row"><select class="sel grow" id="caseSel" aria-label="Case library"></select><button class="btn" id="caseReset" title="Restore this topic's original settings">Reset</button></dd></div>
+          <div class="tb-c"><dt>Status</dt><dd class="tb-beh" id="tbBeh"></dd></div>
+          <div class="tb-c span2"><dt>Family of methods</dt><dd><div class="seg grid" id="famSeg" role="group" aria-label="Family of methods"></div></dd></div>
+          <div class="tb-c span2"><dt>Model on screen</dt><dd class="tb-rule" id="tbRule"></dd></div>
+        </dl>
+        <div class="intro" id="caseNote"></div>
+        <div class="v3top">
+          <div class="tools left">
+            <button class="btn primary" id="playBtn" title="Play / pause (Space)"></button>
+            <button class="btn" id="stepBtn" title="One step (→)">Step</button>
+            <button class="btn" id="restartBtn" title="Back to the start (R)">Restart</button>
+            <button class="btn" id="endBtn" title="Run to the end at once (E)">Run to end</button>
+            <span class="vsep"></span>
+            <div class="seg" id="viewSeg" aria-label="View"></div>
+          </div>
+          <div class="tools">
+            <label class="speed" id="speedBox"><span>Speed</span><input type="range" id="speed" min="0" max="100" step="1" aria-label="Animation speed"><span class="num" id="speedV"></span></label>
+          </div>
+        </div>
+        <div class="stage" id="stage">
+          <div class="pane" id="paneMap"><div class="ph"><span class="pcap" id="mapCap"></span><span class="pread" id="mapRead"></span><button class="btn xs rv" id="mapReset" title="Undo zooming and panning (or double-click the picture)">Reset view</button></div><div class="pb"><canvas id="mapCv" aria-label="Picture"></canvas></div></div>
+          <div class="pane v3" id="pane3d"><div class="ph"><span class="pcap" id="v3Cap"></span><span class="pread" id="v3Read"></span><span class="v3tools"><button class="btn xs rv" data-view="iso" title="Back to the starting viewpoint (or double-click the picture)">Reset view</button><button class="btn xs" data-view="top" title="Look straight down">Top</button><button class="btn xs" data-view="front" title="Look from the front">Front</button><button class="btn xs" data-view="side" title="Look from the side">Side</button><button class="btn xs" id="spinBtn" title="Turn the 3-D view slowly">Spin</button></span></div><div class="pb"><div class="v3host" id="v3host"></div><div class="v3msg" id="v3msg" hidden></div></div></div>
+          <div class="pane side" id="paneSide"><div class="ph"><span class="pcap" id="sideCap"></span><span class="pread" id="sideRead"></span><button class="btn xs rv" id="sideReset" title="Undo zooming and panning (or double-click the picture)">Reset view</button></div><div class="pb"><canvas id="sideCv" aria-label="Second view"></canvas></div></div>
+          <div class="pane side" id="paneHtml" hidden><div class="ph"><span class="pcap" id="htmlCap"></span><span class="pread" id="htmlRead"></span></div><div class="pb"><div class="phtml" id="htmlBox"></div></div></div>
+        </div>
+        <div class="readout" id="hud"></div>
+        <div class="legend" id="legend"></div>
+        <div class="stage-hint" id="hint"><span id="hintT"></span><button id="hintX" aria-label="Dismiss">×</button></div>
+      </section>
+
+      <section class="plate" id="fig2">
+        <div class="plate-h"><span class="fig">Fig. 2</span><h2>Your data and the results</h2>
+          <div class="tools"><button class="btn" id="csvBtn" title="Download the results as a CSV file">Download results</button></div></div>
+        <p class="cap" style="margin:0 0 10px">The data set below is the one every model on screen learns from. Pick a ready-made set, generate a new one, click points into the picture, draw a digit, edit any number, or paste a table from a spreadsheet: the model, the picture, the scores and the worked steps follow at once. Your edits are kept in this browser as “My data”, and Copy link carries them to anyone you send it to.</p>
+        <div class="edbox" id="edBox"></div>
+        <h3 class="sub">Results</h3>
+        <div class="tiles" id="tiles"></div>
+        <div class="chart"><h3 class="h" id="c1t" style="margin-top:4px"></h3><div class="cleg" id="cleg"></div><div id="ch1"></div><div class="cread" id="ch1r"></div></div>
+        <div class="f2row">
+          <div class="c2"><h3 class="h" id="c2t"></h3><div class="cleg" id="cleg2"></div><div id="ch2"></div><div class="cread" id="ch2r"></div></div>
+          <div><h3 class="h">What the numbers say</h3><div class="notes" id="notes"></div></div>
+        </div>
+      </section>
+
+      <section class="plate" id="fig3">
+        <div class="plate-h"><span class="fig">Fig. 3</span><h2 id="f3title">The algorithm, step by step</h2></div>
+        <div id="f3"></div>
+      </section>
+
+      <section class="plate" id="fig4">
+        <div class="plate-h"><span class="fig">Fig. 4</span><h2>The family tree of machine learning</h2></div>
+        <p class="cap" style="margin:0 0 10px">Read the tree from the top down, from the statistics of the 1800s to the networks of today: each arrow says what a method adds to the idea it grew from. The method on screen is highlighted together with its ancestors. Click a box to read its history, from the first ideas to today, and to open its topics; double-click a box to open its topic at once.</p>
+        <div class="treebox" id="treeBox"></div>
+        <div class="tleg" id="treeLeg"></div>
+        <div class="tinfo" id="treeInfo"></div>
+        <h3 class="sub">Algorithms at a glance</h3>
+        <div class="tscroll"><table class="pmx" id="pmx"></table></div>
+        <p class="cap">Task: what the method is for. Boundary: the shape of the decision boundary or fitted function it can make. Training cost for n examples with d features. Click a row to open the topic.</p>
+      </section>
+
+      <section class="plate" id="fig5">
+        <div class="plate-h"><span class="fig">Fig. 5</span><h2 id="storyTitle">History and applications</h2></div>
+        <p class="cap" style="margin:0 0 12px">Where this method came from: who introduced it and when, the problem that made it necessary, what it made possible, and where it is used today.</p>
+        <div id="story"></div>
+      </section>
+
+      <section class="plate" id="fig6">
+        <div class="plate-h"><span class="fig">Fig. 6</span><h2>Learn: how machines learn from data</h2></div>
+        <p class="lead" id="learnLead"></p>
+        <div class="learn" id="learn"></div>
+        <h3 class="sub">Which method for which job</h3>
+        <div class="tscroll"><table class="guide" id="guide"></table></div>
+        <h3 class="sub">Words used in the Explorer</h3>
+        <div class="tscroll"><table class="guide" id="symtab"></table></div>
+        <h3 class="sub">Experiments to try</h3>
+        <div class="xps" id="xps"></div>
+        <h3 class="sub">Further reading</h3>
+        <ol class="refs" id="refs"></ol>
+      </section>
+    </main>
+  </div>
+
+  <footer class="foot"><span>© 2026 Hossein Basereh. All rights reserved.</span><span>3-D rendering: three.js (MIT licence).</span><span>A learning tool: every model is trained live in your browser on small data sets; the methods follow the original papers and standard texts cited in Fig. 6. Example data are synthetic.</span></footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
