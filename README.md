@@ -1,11 +1,17 @@
 <h1 align="center">Machine Learning Explorer</h1>
 
 <p align="center">
-  Runs in your browser. Nothing to install: download <code>index.html</code> and open it.
+  <a href="https://hossbh.github.io/Machine-Learning-Explorer/"><img src="assets/open-explorer.svg" alt="Try the Explorer in your browser" width="480"></a>
 </p>
 
 <p align="center">
-  <img src="assets/explorer-banner.jpg" alt="Six views from the Explorer: Adam, momentum and four other optimisers racing down the Rosenbrock valley, polynomials of rising degree stacked and coloured by their held-out error, naive Bayes class densities built from one-dimensional curves, a neural network’s probability terrain folding around two moons, DBSCAN’s core-point pillars on a smiley face, and the action values Q-learning finds on the cliff walk" width="100%">
+  <b>Live:</b> <a href="https://hossbh.github.io/Machine-Learning-Explorer/"><b>hossbh.github.io/Machine-Learning-Explorer</b></a><br>
+  Runs in your browser. Nothing to install or download.
+</p>
+
+<p align="center">
+  <a href="https://hossbh.github.io/Machine-Learning-Explorer/"><img src="assets/explorer-banner.jpg" alt="Six views from the Explorer: Adam, momentum and four other optimisers racing down the Rosenbrock valley, polynomials of rising degree stacked and coloured by their held-out error, naive Bayes class densities built from one-dimensional curves, a neural network’s probability terrain folding around two moons, DBSCAN’s core-point pillars on a smiley face, and the action values Q-learning finds on the cliff walk" width="100%"></a>
+  <br><sub>Click the picture or the button to open the live Explorer.</sub>
 </p>
 
 An interactive explorer of machine learning, built for learning by doing. Every method runs live in the page on data you can see and change: click points into the plane, draw a digit, edit a table, build a grid world, and watch the models train. Gradient descent and five faster optimisers race across loss surfaces; the bias–variance trade-off, cross-validation, confusion matrices, ROC curves and regularisation paths are computed on the spot; least squares, robust losses, polynomials, ridge and the lasso fit regression data; logistic regression, nearest neighbours, naive Bayes, LDA and QDA and kernel SVMs draw their decision boundaries; trees grow split by split and forests and boosting add them up; perceptrons, multilayer networks, convolutions, recurrent networks and attention learn by back-propagation; k-means, hierarchical clustering, DBSCAN and Gaussian mixtures find groups; PCA, t-SNE, a UMAP-style layout and autoencoders map high-dimensional data; bandits, Q-learning, SARSA and policy gradients learn to act. Every topic has a 3-D picture you can rotate and animate, the algorithm checked and worked through on your own numbers, and its history and applications. A family tree of methods ties the topics together and tells their history box by box, from Boscovich’s line fit (1757) and Bayes’ rule (1763) to transformers and learning from human feedback (2017–2022).
@@ -36,7 +42,7 @@ The case library has 102 ready-made cases on about 40 data sets (two moons, spir
 - **See the big picture:** Fig. 4 is a family tree of 35 methods (least squares → polynomials, ridge, lasso, and logistic regression → SVMs; Bayes’ rule → naive Bayes, LDA and QDA; the perceptron → back-propagation → convolutions, autoencoders, recurrent nets → LSTM → transformers; trees → forests and boosting; k-means → mixtures; bandits → Q-learning → policy gradients) with the current method and its ancestors highlighted. Each box carries the year the method took shape; click it for its history: 222 dated milestones from 1757 to 2022, each linked to the topics it concerns.
 - **History and applications:** Fig. 5 tells the story of each topic: a dated timeline, why the method was created, the problems it solves and where it is used today.
 - **Learn:** Fig. 6 has short explanations of the ideas that run through the field (loss, overfitting, bias and variance, features and scaling, thresholds and costs, ensembles, networks, structure without labels, learning to act), a guide to which method suits which job, a glossary, the guided experiments and further reading.
-- **Share:** *Copy link* stores the topic, its settings and your data in the URL. Cases also open directly, e.g. `index.html#case=gd-adam` or `#case=ql-cliff`.
+- **Share:** *Copy link* stores the topic, its settings and your data in the URL. Cases also open directly, e.g. `…/Machine-Learning-Explorer/#case=gd-adam` or `#case=ql-cliff`.
 
 Keyboard: <kbd>Space</kbd> play or pause · <kbd>→</kbd> one step · <kbd>R</kbd> restart · <kbd>E</kbd> run to the end.
 
