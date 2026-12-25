@@ -1172,8 +1172,8 @@ function lineChart(o) {
     for (let e = y0; e <= y1; e += step) s += `<line x1="${pl}" x2="${pl + iw}" y1="${Y(10 ** e)}" y2="${Y(10 ** e)}" ${cls('gl', pal && pal.grid)}/><text x="${pl - 6}" y="${Y(10 ** e) + 4}" text-anchor="end" class="mt tick" ${pal ? `fill="${pal.ink3}" font-size="11"` : ''}>10<tspan dy="-5" font-size="8">${e}</tspan></text>`;
   } else { const yt = niceTicks(y0, y1, 5), yd = tdig(y0, y1, yt); for (const v of yt) s += `<line x1="${pl}" x2="${pl + iw}" y1="${Y(v)}" y2="${Y(v)}" ${cls('gl', pal && pal.grid)}/><text x="${pl - 6}" y="${Y(v) + 4}" text-anchor="end" class="mt tick" ${pal ? `fill="${pal.ink3}" font-size="11"` : ''}>${fmtN(v, yd)}</text>`; }
   s += `<line x1="${pl}" x2="${pl}" y1="${pt}" y2="${pt + ih}" ${cls('axis', pal && pal.ink3)}/><line x1="${pl}" x2="${pl + iw}" y1="${pt + ih}" y2="${pt + ih}" ${cls('axis', pal && pal.ink3)}/>`;
-  if (o.xlab) s += `<text x="${pl + iw}" y="${H - 4}" text-anchor="end" class="mt lab" ${pal ? `fill="${pal.ink3}" font-size="10.5" font-family="Arial"` : ''}>${esc(o.xlab)} →</text>`;
-  if (o.ylab) s += `<text x="${pl - 50}" y="${pt - 10}" text-anchor="start" class="mt lab" ${pal ? `fill="${pal.ink3}" font-size="10.5" font-family="Arial"` : ''}>↑ ${esc(o.ylab)}</text>`;
+  if (o.xlab) s += `<text x="${pl + iw}" y="${H - 4}" text-anchor="end" class="mt lab" ${pal ? `fill="${pal.ink3}" font-size="10.5" font-family="Archivo, Arial"` : ''}>${esc(o.xlab)} →</text>`;
+  if (o.ylab) s += `<text x="${pl - 50}" y="${pt - 10}" text-anchor="start" class="mt lab" ${pal ? `fill="${pal.ink3}" font-size="10.5" font-family="Archivo, Arial"` : ''}>↑ ${esc(o.ylab)}</text>`;
   if (o.band) for (const b of o.band) {
     const up = b.data.filter((d) => Number.isFinite(d[2]) && (!o.ylog || d[2] > 0)).map((d) => `${X(d[0]).toFixed(1)},${Y(d[2]).toFixed(1)}`);
     const dn = b.data.filter((d) => Number.isFinite(d[1]) && (!o.ylog || d[1] > 0)).map((d) => `${X(d[0]).toFixed(1)},${Y(d[1]).toFixed(1)}`).reverse();
@@ -1717,7 +1717,7 @@ class View3D {
     const s = (o.size || 1) * 0.0023; sp.scale.set(w * s, h * s, 1); sp.position.set(p[0], p[1], p[2]); sp.renderOrder = 20; g.add(sp); return sp;
   }
   axes(g, L = 1.4, lab = ['x', 'y', 'z'], col) {
-    const c = col ?? (isDark() ? 0x8aa1c6 : 0x66726a);
+    const c = col ?? (isDark() ? 0x9aa5b5 : 0x66726a);
     [[L, 0, 0], [0, L, 0], [0, 0, L]].forEach((e, i) => { this.arrow(g, [0, 0, 0], e, c, 0.008); if (lab[i]) this.label(g, lab[i], [e[0] * 1.09, e[1] * 1.09, e[2] * 1.09], css3(c), { size: 0.85 }); });
   }
   /* a small axis marker in the bottom-right corner; labs = [[short, long], …] or null to hide */
