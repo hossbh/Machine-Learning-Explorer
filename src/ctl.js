@@ -34,7 +34,7 @@ function loadScene(sid, opts = {}) {
   buildSetup();
   setupStage(true);
   updStatement();
-  $('caseNote').innerHTML = CUR.note ? CUR.note + xplCase(CUR.xid) + xplFold(sc.id, `Background: ${sc.name}`, sc.blurb) : `<b>${esc(sc.name)}.</b> ${sc.blurb}` + xplTopicCols(sc.id);
+  $('caseNote').innerHTML = CUR.note ? CUR.note + xplCase(CUR.xid) + xplRefs(CUR.xid) + xplFold(sc.id, `Background: ${sc.name}`, sc.blurb) : `<b>${esc(sc.name)}.</b> ${sc.blurb}` + xplTopicCols(sc.id);
   CUR.note = null;
   updPlay(); dirty(true); updFig3(); markTree(); updStory(); edRender(); saveHash();
 }
