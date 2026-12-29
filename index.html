@@ -3348,6 +3348,11 @@ const REF_SRC = {
   "spir": ["Two-spirals benchmark file", "https://ibiblio.org/pub/academic/computer-science/neural-networks/programs/bench/two-spirals"],
   "td": ["Wikipedia: Temporal difference learning", "https://en.wikipedia.org/wiki/Temporal_difference_learning"],
   "bp": ["Wikipedia: Backpropagation", "https://en.wikipedia.org/wiki/Backpropagation"],
+  "orr": ["Orr, Willamette notes: preconditioning", "https://people.willamette.edu/~gorr/classes/cs449/precond.html"],
+  "isom": ["Tenenbaum, de Silva and Langford 2000, Isomap", "https://www.mit.edu/~9.520/spring06/Papers/Tenenbaum-science-00.pdf"],
+  "sb13": ["Notes on Sutton and Barto, chapter 13", "https://orenbochman.github.io/blog/notes/RL/ch13-policy-gradient.pdf"],
+  "mei": ["Mei et al. 2020, softmax policy gradient", "https://ar5iv.labs.arxiv.org/html/2005.06392"],
+  "utx": ["UT Austin notes: sinusoidal generation", "https://users.ece.utexas.edu/~bevans/courses/realtime/lectures/01_Sinusoids/sinusoids.html"],
 };
 const CASE_REFS = {
   "gd-ravine": [["gd", "zig-zags, momentum and the condition number"], ["sgd", "Adam rescales each parameter"]],
@@ -3368,6 +3373,7 @@ const CASE_REFS = {
   "rp-ridge": [["ex_ridge", "ridge steadies ill-conditioned problems"]],
   "rp-cars": [["sk_lin", "the elastic net tends to keep both of two similar columns"]],
   "ols-galton": [["rtm", "Galton’s heights, both directions in time, not a causal force"]],
+  "ols-scale": [["orr", "inputs that are not centred and scaled give long narrow valleys"]],
   "ols-outliers": [["lad", "squared against absolute errors"]],
   "ols-lad": [["lad", "possibly several solutions"]],
   "poly-overfit": [["ex_fit", "high degrees learn the noise"]],
@@ -3415,6 +3421,7 @@ const CASE_REFS = {
   "cnn-stride": [["cnn", "smaller output; downsampling breaks shift invariance"]],
   "rnn-vanish": [["vang", "recurrent networks and long gaps"]],
   "rnn-lstm": [["lstm", "gradients pass with little loss over long gaps"]],
+  "rnn-sine": [["utx", "the two previous values, with the factor 2 cos ω, generate the next one"]],
   "att-reverse": [["aiayn", "position has to be added to the input"]],
   "att-sort": [["trf", "attention weights depend on the input; quadratic cost"]],
   "att-max": [["trf", "the mask on future positions"]],
@@ -3429,6 +3436,7 @@ const CASE_REFS = {
   "gmm-overlap": [["sk_mix", "probability of belonging to each component"]],
   "pca-body": [["sk_dec", "orthogonal directions of largest variance"]],
   "pca-scale": [["ex_scale", "PCA depends on the scale of the columns"]],
+  "pca-swiss": [["isom", "PCA sees only straight-line distances and overestimates the dimension"]],
   "tsne-digits": [["sk_man", "keeps local, not global structure"]],
   "umap-digits": [["umap", "a neighbour graph with attraction and repulsion"], ["kob", "initialisation matters for global structure"]],
   "tsne-swiss": [["ex_swiss", "unrolling the roll by neighbours, and how it can fail"]],
@@ -3446,6 +3454,8 @@ const CASE_REFS = {
   "ql-maze": [["td", "traces pass credit to earlier states"]],
   "ql-windy": [["qlw", "learning without a model"]],
   "ql-pits": [["qlw", "conditions for convergence when outcomes are random"]],
+  "pg-corridor": [["sb13", "about 0.59 for right, with value −11.6"]],
+  "pg-table": [["mei", "the gap to the best policy shrinks like 1/t"], ["sb13", "a softmax policy can approach a deterministic one"]],
   "pg-maze": [["pgm", "high variance, baselines, actor–critic methods"]],
 };
 const CASE_CALC = {
