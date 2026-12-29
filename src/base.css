@@ -163,6 +163,8 @@ input[type="range"]::-moz-range-thumb { width: 8px; height: 14px; background: va
 .xpl-h { display: block; }
 .xpl-m { font-family: var(--f-math); font-size: 1.07em; color: var(--ink); overflow-wrap: anywhere; }
 .xpl-m sub, .xpl-m sup { font-size: .74em; line-height: 0; }
+.xpl-s { margin-top: 8px; font-size: 12px; line-height: 1.5; color: var(--ink-3); max-width: 110ch; overflow-wrap: anywhere; }
+.xpl-s a { color: var(--blue); }
 .xpl-t { margin-top: 8px; }
 .grp-b .xpl-t { font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
 .xpl-t summary { cursor: pointer; color: var(--blue); font-weight: 600; width: fit-content; }

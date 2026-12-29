@@ -511,7 +511,7 @@ const XPL_CASES = {
   'ql-sarsa': [
     'The same cliff, learned by a method that takes its own mistakes into account.',
     'In 10% of steps the agent moves at random. Next to the cliff that sometimes costs −100, and SARSA includes this in the value of those cells.',
-    'If ε is slowly reduced to 0, SARSA too learns the short path. The caution belongs to the exploration, not to the task.',
+    'If ε is reduced to 0 slowly enough, SARSA too ends up on the short path in theory. In a simulated run of 3000 episodes it still took the long one, so do not count on it.',
   ],
   'ql-maze': [
     'A maze with a reward only at the goal.',
