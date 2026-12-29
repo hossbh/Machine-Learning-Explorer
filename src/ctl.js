@@ -34,7 +34,7 @@ function loadScene(sid, opts = {}) {
   buildSetup();
   setupStage(true);
   updStatement();
-  $('caseNote').innerHTML = CUR.note || `<b>${esc(sc.name)}.</b> ${sc.blurb}`;
+  $('caseNote').innerHTML = CUR.note ? CUR.note + xplCase(CUR.xid) + xplFold(sc.id, `Background: ${sc.name}`, sc.blurb) : `<b>${esc(sc.name)}.</b> ${sc.blurb}` + xplTopicCols(sc.id);
   CUR.note = null;
   updPlay(); dirty(true); updFig3(); markTree(); updStory(); edRender(); saveHash();
 }
@@ -371,6 +371,7 @@ function applyCase(c) {
   if (c.speed !== undefined) { S.speed = c.speed; $('speed').value = S.speed; }
   $('caseSel').value = c.id;
   CUR.note = `<b>${esc(c.title)}.</b> ${c.note}`;
+  CUR.xid = c.id;
   loadScene(c.sid, { keep: c.keep });
   updSpeedLabel();
   if (c.play && CUR.sc.anim) { PLAY = true; updPlay(); }
